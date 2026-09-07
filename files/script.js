@@ -46,8 +46,9 @@ const notifcont = document.getElementById("notification");
 function updateNotifsUI() {
   var ns = "";
   notifs.forEach((elem) => {
+    const icon = elem.type === "alert" ? "error" : "check_circle";
     ns += `<div class="notifications" style="background-color: ${elem.color}">
-        <img src="files/images/${elem.type}.svg" alt="${elem.type}" height="10" />
+        <span class="material-symbols-outlined notif-icon">${icon}</span>
         <span>${elem.text}</span>
       </div>`;
   });

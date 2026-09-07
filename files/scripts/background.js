@@ -1,5 +1,24 @@
 // background.js
+function checkForUpdates() {
+  if (chrome.runtime.requestUpdateCheck) {
+    chrome.runtime.requestUpdateCheck((status, details) => {
+      if (status === "update_available") {
+        console.log(`Update available! Version: ${details.version}`);
+
+        // Option A: Force an immediate reload to apply the update
+         chrome.runtime.reload();
+      } else if (status === "no_update") {
+        console.log("Extension is up to date.");
+      } else if (status === "throttled") {
+        console.log("Update checks are throttled. Try again later.");
+      }
+    });
+  }
+}
+
+
 chrome.runtime.onInstalled.addListener(() => {
+  checkForUpdates();
   console.log("Nori V Cam: Extension installed.");
   chrome.storage.local.get(['config'], (result) => {
       if (!result.config) {

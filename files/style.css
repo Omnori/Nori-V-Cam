@@ -6,6 +6,30 @@
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* Material Symbols Outlined */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+}
+
 /* ---------------------------------- */
 /* Design Tokens / Theme              */
 /* ---------------------------------- */
@@ -169,9 +193,12 @@ body {
     background: var(--header-control-hover);
 }
 
-.actions .sharebtn svg {
-    width: 14px;
-    height: 14px;
+.actions .sharebtn svg,
+.actions .sharebtn .material-symbols-outlined {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    line-height: 1;
 }
 
 /* Icon button (theme toggle) */
@@ -195,21 +222,40 @@ body {
     background: var(--header-control-hover);
 }
 
-.icon-btn svg {
-    width: 15px;
-    height: 15px;
+.icon-btn svg,
+.icon-btn .material-symbols-outlined {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
 }
 
 a.icon-btn {
     text-decoration: none;
 }
 
-:root[data-theme="light"] .icon-btn .icon-moon {
+:root .icon-btn .icon-sun {
     display: none;
 }
 
+:root .icon-btn .icon-moon {
+    display: inline-flex;
+}
+
+:root[data-theme="light"] .icon-btn .icon-moon {
+    display: none !important;
+}
+
+:root[data-theme="light"] .icon-btn .icon-sun {
+    display: inline-flex !important;
+}
+
 :root[data-theme="dark"] .icon-btn .icon-sun {
-    display: none;
+    display: none !important;
+}
+
+:root[data-theme="dark"] .icon-btn .icon-moon {
+    display: inline-flex !important;
 }
 
 /* Rate-us banner */
@@ -229,10 +275,13 @@ a.icon-btn {
 }
 
 .rate-banner-icon {
-    width: 15px;
-    height: 15px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
     flex-shrink: 0;
     color: #f59e0b;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
 .rate-banner-text {
@@ -344,12 +393,16 @@ a.icon-btn {
     background: var(--accent-soft);
 }
 
-.radioitem svg {
-    width: 19px;
-    height: 19px;
+.radioitem svg,
+.radioitem .material-symbols-outlined {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    line-height: 1;
     color: var(--text-secondary);
     opacity: 0.8;
     transition: color 0.15s, opacity 0.15s;
+    user-select: none;
 }
 
 .selectedradio {
@@ -357,7 +410,8 @@ a.icon-btn {
     background-color: var(--accent-soft);
 }
 
-.selectedradio svg {
+.selectedradio svg,
+.selectedradio .material-symbols-outlined {
     opacity: 1;
     color: var(--accent);
     transform: none;
@@ -567,13 +621,17 @@ input[type="range"]:disabled::-webkit-slider-thumb {
     gap: 6px;
 }
 
-.label-with-icon svg {
+.label-with-icon svg,
+.label-with-icon .material-symbols-outlined {
+    font-size: 14px;
     width: 14px;
     height: 14px;
+    line-height: 1;
     flex-shrink: 0;
 }
 
-.icon-rotate-90 svg {
+.icon-rotate-90 svg,
+.icon-rotate-90 .material-symbols-outlined {
     transform: rotate(90deg);
 }
 
@@ -797,8 +855,10 @@ input[type="checkbox"]:disabled+label,
 }
 
 .overlay-type-icon {
-    width: 16px;
-    height: 16px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 1;
     color: var(--accent);
     flex-shrink: 0;
 }
@@ -861,7 +921,13 @@ input[type="checkbox"]:disabled+label,
 }
 
 .del-btn svg,
-.del-img-btn svg {
+.del-img-btn svg,
+.del-btn .material-symbols-outlined,
+.del-img-btn .material-symbols-outlined {
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+    line-height: 1;
     pointer-events: none;
 }
 
@@ -1146,9 +1212,12 @@ input[type="color"]::-webkit-color-swatch {
     color: var(--accent);
 }
 
-.file-upload-bar svg {
-    width: 14px;
-    height: 14px;
+.file-upload-bar svg,
+.file-upload-bar .material-symbols-outlined {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
     flex-shrink: 0;
 }
 
@@ -1180,7 +1249,8 @@ input[type="color"]::-webkit-color-swatch {
 
 .notifications {
     background: #2d3436;
-    color: white;
+    color: #18181b;
+    font-weight: 600;
     padding: 10px 15px;
     border-radius: 8px;
     margin-bottom: 5px;
@@ -1190,6 +1260,16 @@ input[type="color"]::-webkit-color-swatch {
     align-items: center;
     gap: 8px;
     animation: slideIn 0.3s ease;
+}
+
+.notifications .notif-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+    color: #18181b;
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
 }
 
 @keyframes slideIn {

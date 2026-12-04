@@ -11,7 +11,7 @@ Building a virtual camera inside a browser extension sounds straightforward unti
 * **The background-tab freeze:** Ever switch away from a video call tab to check Slack or read docs, only to have your camera freeze on a mid-sentence face? Classic Chrome behavior—it throttles `<video>` element decoding the moment a tab gets hidden. We route video through WebCodecs insertable streams (`MediaStreamTrackProcessor`) pulling raw `VideoFrame` buffers directly from the media track. If your browser doesn't support it, it falls back cleanly to an offscreen canvas pump with interval timers that ignore visibility throttling.
 * **The vanishing file picker trap:** Chrome closes extension popup bubbles the exact millisecond an OS file-picker steals window focus. That meant clicking "Upload Image" killed the extension before you could pick a PNG. We worked around this by transparently spinning up an isolated popup window (`popup.html?standalone=1`) that stays alive through system dialogues.
 * **Ring light without blinded navigation:** Turning your monitor into a massive fill light helps in dim rooms, but hard-coded white borders make it impossible to see your tabs or close buttons. Our ring light script tracks cursor coordinates and fades the perimeter when your mouse gets within 140px of any screen edge.
-* **Zero external network requests:** All ML assets—MediaPipe's selfie segmenter, WASM binaries, and TFLite models—are packaged locally in `files/vendor/mediapipe/`. No external CDN calls, no tracking, and no broken feeds behind corporate VPN firewalls.
+* **Local ML and video processing:** All ML assets—MediaPipe's selfie segmenter, WASM binaries, and TFLite models—are packaged locally in `files/vendor/mediapipe/`. Camera processing and person segmentation do not depend on an external ML service. The extension's popup loads its display font from Google Fonts; review that request when evaluating a fully offline deployment.
 
 ---
 
@@ -50,7 +50,8 @@ Grab the packaged release on the [Chrome Web Store](https://chromewebstore.googl
 #### Loading Unpacked (Local Dev)
 1. Clone the repo:
    ```bash
-   git clone https://github.com/omnori/NoriVCam.git
+   git clone https://github.com/Omnori/Nori-V-Cam.git
+   cd Nori-V-Cam
    ```
 2. Open Chrome and head to `chrome://extensions/`.
 3. Flip on **Developer mode** (top right switch).

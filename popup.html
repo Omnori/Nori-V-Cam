@@ -1,299 +1,297 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nori V Cam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-  <style>
-    .material-symbols-outlined {
-      font-variation-settings:
-      'FILL' 0,
-      'wght' 400,
-      'GRAD' 0,
-      'opsz' 24;
-    }
-  </style>
   <link rel="stylesheet" href="files/style.css" />
   <script src="files/scripts/theme-init.js"></script>
 </head>
 
 <body>
-  <div id="notification"></div>
+  <div id="notification" aria-live="polite"></div>
 
-  <div class="header">
+  <header class="header">
     <div class="logo">
-      <img src="files/images/Icon.png" height="24" alt="" />
-      <h2>Nori V Cam</h2>
+      <img src="files/images/Icon.png" width="22" height="22" alt="" />
+      <h1>Nori V Cam</h1>
     </div>
+
     <div class="cameraselection">
-      <select class="cselement">
+      <select class="cselement" aria-label="Select camera">
         <option value="">Loading...</option>
       </select>
     </div>
+
     <div class="actions">
-      <button id="themeToggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+      <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle theme">
         <span class="material-symbols-outlined icon-sun">light_mode</span>
         <span class="material-symbols-outlined icon-moon">dark_mode</span>
       </button>
       <div class="sharebtn">
-        <a id="share" title="Copy Link">
+        <button id="share" type="button" title="Copy link" aria-label="Copy link">
           <span class="material-symbols-outlined">share</span>
-        </a>
-        <a id="popout" title="Popout">
+        </button>
+        <button id="popout" type="button" title="Pop out window" aria-label="Pop out window">
           <span class="material-symbols-outlined">open_in_new</span>
-        </a>
+        </button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div id="rateBanner" class="rate-banner">
-    <span class="material-symbols-outlined rate-banner-icon">star</span>
-    <span class="rate-banner-text">Enjoying Nori V Cam? Leave us a rating on the Chrome Web Store!</span>
-    <a id="rateBannerLink" class="btn-primary rate-banner-btn"
-      href="https://chromewebstore.google.com/detail/infinityvcam/kckmcaholkgphbbjcijcghjgciagndab" target="_blank"
-      rel="noopener">Rate Us</a>
-    <button id="rateBannerClose" class="rate-banner-close" title="Dismiss" aria-label="Dismiss">&times;</button>
-  </div>
+  <main class="studio-main">
+    <section class="maincont" aria-label="Camera preview">
+      <div class="camcont">
+        <a href="popup.html" target="_blank" id="cpermition">Camera Permission Required</a>
+        <canvas id="maincanwas"></canvas>
+      </div>
+    </section>
 
-  <div class="maincont">
-    <div class="camcont">
-      <a href="popup.html" target="_blank" id="cpermition"> Camera Permission Required </a>
-      <canvas id="maincanwas"></canvas>
-    </div>
-  </div>
+    <nav class="navoptions" role="tablist" aria-label="Camera controls">
+      <button type="button" class="radioitem selectedradio" role="tab" aria-selected="true" data-tab="canvas" title="Canvas">
+        <span class="material-symbols-outlined">videocam</span>
+        <span class="nav-label">Canvas</span>
+      </button>
+      <button type="button" class="radioitem" role="tab" aria-selected="false" data-tab="text" title="Text">
+        <span class="material-symbols-outlined">match_case</span>
+        <span class="nav-label">Text</span>
+      </button>
+      <button type="button" class="radioitem" role="tab" aria-selected="false" data-tab="image" title="Image">
+        <span class="material-symbols-outlined">image</span>
+        <span class="nav-label">Image</span>
+      </button>
+      <button type="button" class="radioitem" role="tab" aria-selected="false" data-tab="filters" title="Filters">
+        <span class="material-symbols-outlined">tune</span>
+        <span class="nav-label">Filters</span>
+      </button>
+      <button type="button" class="radioitem" role="tab" aria-selected="false" data-tab="light" title="Ring Light">
+        <span class="material-symbols-outlined">highlight</span>
+        <span class="nav-label">Light</span>
+      </button>
+    </nav>
 
-  <div class="navoptions">
-    <div class="radioitem selectedradio" data-tab="canvas" title="Canvas">
-      <span class="material-symbols-outlined">videocam</span>
-    </div>
-    <div class="radioitem" data-tab="text" title="Text">
-      <span class="material-symbols-outlined">match_case</span>
-    </div>
-    <div class="radioitem" data-tab="image" title="Image">
-      <span class="material-symbols-outlined">image</span>
-    </div>
-    <div class="radioitem" data-tab="filters" title="Filters">
-      <span class="material-symbols-outlined">tune</span>
-    </div>
-    <div class="radioitem" data-tab="light" title="Ring Light">
-      <span class="material-symbols-outlined">highlight</span>
-    </div>
-  </div>
+    <video style="display: none" id="maincam"></video>
 
-  <video style="display: none" id="maincam"></video>
+    <!-- Canvas Settings Tab -->
+    <section id="tab-canvas" class="featurecont tab-content tab-active" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">Transform</span>
+          <button type="button" id="resetCanvasBtn" class="btn-reset">Reset</button>
+        </div>
 
-  <!-- Canvas Settings Tab -->
-  <div id="tab-canvas" class="featurecont tab-content tab-active">
-    <div class="panel-card">
-      <div class="panel-card-header">
-        <span class="panel-card-title">Transform</span>
-        <button type="button" id="resetCanvasBtn" class="btn-reset">Reset</button>
+        <div class="overlay-controls-grid">
+          <div class="overlay-field">
+            <div class="field-label-row">
+              <label for="scalerange" class="field-label">Zoom</label>
+              <span class="field-val" id="rangetext">1.2x</span>
+            </div>
+            <input id="scalerange" type="range" min="0.2" max="3" value="1.2" step="0.05" />
+          </div>
+          <div class="overlay-field">
+            <div class="field-label-row">
+              <label for="rotaterange" class="field-label">Rotation</label>
+              <span class="field-val" id="rotatetext">0°</span>
+            </div>
+            <input id="rotaterange" type="range" min="-180" max="180" value="0" step="1" />
+          </div>
+          <div class="overlay-field">
+            <div class="field-label-row">
+              <label for="leftrightrange" class="field-label">Pan X</label>
+              <span class="field-val" id="leftrighttext">0</span>
+            </div>
+            <input id="leftrightrange" type="range" min="-1000" max="1000" value="0" step="10" />
+          </div>
+          <div class="overlay-field">
+            <div class="field-label-row">
+              <label for="updownrange" class="field-label">Pan Y</label>
+              <span class="field-val" id="updowntext">0</span>
+            </div>
+            <input id="updownrange" type="range" min="-1000" max="1000" value="0" step="10" />
+          </div>
+        </div>
+
+        <div class="overlay-flips-bar">
+          <div class="overlay-flip-toggle">
+            <label for="fliphorizontal" class="flip-toggle-label">Flip Horiz</label>
+            <div class="toggle-switch">
+              <input id="fliphorizontal" type="checkbox" />
+              <label for="fliphorizontal">Toggle</label>
+            </div>
+          </div>
+          <div class="overlay-flip-toggle">
+            <label for="flipvertical" class="flip-toggle-label">Flip Vert</label>
+            <div class="toggle-switch">
+              <input id="flipvertical" type="checkbox" />
+              <label for="flipvertical">Toggle</label>
+            </div>
+          </div>
+          <div class="overlay-flip-toggle">
+            <label for="gridToggle" class="flip-toggle-label">Grid</label>
+            <div class="toggle-switch">
+              <input id="gridToggle" type="checkbox" />
+              <label for="gridToggle">Toggle</label>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="overlay-controls-grid">
-        <div class="overlay-field">
-          <div class="field-label-row">
-            <span class="field-label">Zoom</span>
-            <span class="field-val" id="rangetext">1.2x</span>
+      <div class="panel-card panel-compact disabled-panel" title="Under development">
+        <div class="panel-compact-row">
+          <span class="panel-card-title">
+            Background Blur
+            <span class="badge-dev">Under Dev</span>
+          </span>
+          <div class="panel-compact-controls">
+            <span class="field-val" id="blurstrengthtext">50%</span>
+            <input id="blurstrengthrange" type="range" min="0" max="100" value="50" step="1" disabled aria-label="Blur strength" />
+            <div class="toggle-switch">
+              <input id="backgroundBlur" type="checkbox" disabled />
+              <label for="backgroundBlur">Toggle</label>
+            </div>
           </div>
-          <input id="scalerange" type="range" min="0.2" max="3" value="1.2" step="0.05" />
-        </div>
-        <div class="overlay-field">
-          <div class="field-label-row">
-            <span class="field-label">Rotation</span>
-            <span class="field-val" id="rotatetext">0°</span>
-          </div>
-          <input id="rotaterange" type="range" min="-180" max="180" value="0" step="1" />
-        </div>
-        <div class="overlay-field">
-          <div class="field-label-row">
-            <span class="field-label">Pan X</span>
-            <span class="field-val" id="leftrighttext">0</span>
-          </div>
-          <input id="leftrightrange" type="range" min="-1000" max="1000" value="0" step="10" />
-        </div>
-        <div class="overlay-field">
-          <div class="field-label-row">
-            <span class="field-label">Pan Y</span>
-            <span class="field-val" id="updowntext">0</span>
-          </div>
-          <input id="updownrange" type="range" min="-1000" max="1000" value="0" step="10" />
         </div>
       </div>
+    </section>
 
-      <div class="overlay-flips-bar">
-        <div class="overlay-flip-toggle">
-          <label for="fliphorizontal" class="flip-toggle-label">Flip Horiz</label>
+    <!-- Text Overlays Tab -->
+    <section id="tab-text" class="featurecont tab-content" role="tabpanel">
+      <div class="add-row">
+        <input type="text" id="newTextContent" placeholder="Enter overlay text..." aria-label="Overlay text">
+        <button id="addTextBtn" type="button" class="btn-primary">Add</button>
+      </div>
+      <div class="tab-actions">
+        <button type="button" id="clearTextBtn" class="btn-clear">Clear All</button>
+      </div>
+      <div id="textList" class="overlay-list"></div>
+    </section>
+
+    <!-- Image Overlays Tab -->
+    <section id="tab-image" class="featurecont tab-content" role="tabpanel">
+      <div class="image-upload-row">
+        <label class="file-upload-bar">
+          <span class="material-symbols-outlined">upload</span>
+          <span>Upload Image</span>
+          <input type="file" id="newImageFile" accept="image/*">
+        </label>
+        <button type="button" id="clearImageBtn" class="btn-clear">Clear All</button>
+      </div>
+      <div id="imageList" class="overlay-list"></div>
+    </section>
+
+    <!-- Filters Tab -->
+    <section id="tab-filters" class="featurecont tab-content" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">Color Adjustment</span>
+          <button type="button" id="resetFiltersBtn" class="btn-reset">Reset</button>
+        </div>
+
+        <div class="toggle-row-clean">
+          <label for="autoEnhance" class="flip-toggle-label">Auto Fix Lighting</label>
           <div class="toggle-switch">
-            <input id="fliphorizontal" type="checkbox" />
-            <label for="fliphorizontal">Toggle</label>
+            <input id="autoEnhance" type="checkbox" />
+            <label for="autoEnhance">Toggle</label>
           </div>
         </div>
-        <div class="overlay-flip-toggle">
-          <label for="flipvertical" class="flip-toggle-label">Flip Vert</label>
-          <div class="toggle-switch">
-            <input id="flipvertical" type="checkbox" />
-            <label for="flipvertical">Toggle</label>
+
+        <div class="overlay-controls-grid">
+          <div class="overlay-field">
+            <div class="field-label-row">
+              <label for="brightnessrange" class="field-label">Brightness</label>
+              <span class="field-val" id="brightnesstext">100%</span>
+            </div>
+            <input id="brightnessrange" type="range" min="50" max="150" value="100" step="1" />
+          </div>
+          <div class="overlay-field">
+            <div class="field-label-row">
+              <label for="contrastrange" class="field-label">Contrast</label>
+              <span class="field-val" id="contrasttext">100%</span>
+            </div>
+            <input id="contrastrange" type="range" min="50" max="150" value="100" step="1" />
           </div>
         </div>
-        <div class="overlay-flip-toggle">
-          <label for="gridToggle" class="flip-toggle-label">Grid</label>
-          <div class="toggle-switch">
-            <input id="gridToggle" type="checkbox" />
-            <label for="gridToggle">Toggle</label>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="panel-card disabled-panel" title="Under development">
-      <div class="panel-card-header" style="margin-bottom: 8px; padding-bottom: 8px;">
-        <span class="panel-card-title">
-          Background Blur
-          <span class="badge-dev">Under Dev</span>
-        </span>
-        <div class="toggle-switch">
-          <input id="backgroundBlur" type="checkbox" disabled />
-          <label for="backgroundBlur">Toggle</label>
-        </div>
-      </div>
-      <div class="overlay-field">
-        <div class="field-label-row">
-          <span class="field-label">Strength</span>
-          <span class="field-val" id="blurstrengthtext">50%</span>
-        </div>
-        <input id="blurstrengthrange" type="range" min="0" max="100" value="50" step="1" disabled />
-      </div>
-    </div>
-  </div>
-
-  <!-- Text Overlays Tab -->
-  <div id="tab-text" class="featurecont tab-content">
-    <div class="add-row">
-      <input type="text" id="newTextContent" placeholder="Enter text...">
-      <button id="addTextBtn" class="btn-primary">Add</button>
-    </div>
-    <div class="tab-actions">
-      <button type="button" id="clearTextBtn" class="btn-clear">Clear All</button>
-    </div>
-    <div id="textList" class="overlay-list"></div>
-  </div>
-
-  <!-- Image Overlays Tab -->
-  <div id="tab-image" class="featurecont tab-content">
-    <div style="display: flex; gap: 8px; margin-bottom: 10px;">
-      <label class="file-upload-bar" style="flex: 1;">
-        <span class="material-symbols-outlined">upload</span>
-        <span>Upload Image</span>
-        <input type="file" id="newImageFile" accept="image/*">
-      </label>
-      <button type="button" id="clearImageBtn" class="btn-clear" style="margin: 0;">Clear All</button>
-    </div>
-    <div id="imageList" class="overlay-list"></div>
-  </div>
-
-  <!-- Filters Tab -->
-  <div id="tab-filters" class="featurecont tab-content">
-    <div class="panel-card">
-      <div class="panel-card-header">
-        <span class="panel-card-title">Color Adjustment</span>
-        <button type="button" id="resetFiltersBtn" class="btn-reset">Reset</button>
-      </div>
-
-      <div class="toggle-row-clean" style="margin-bottom: 12px;">
-        <label for="autoEnhance" class="flip-toggle-label" style="font-size: 12px; font-weight: 600;">Auto Fix Lighting</label>
-        <div class="toggle-switch">
-          <input id="autoEnhance" type="checkbox" />
-          <label for="autoEnhance">Toggle</label>
-        </div>
-      </div>
-
-      <div class="overlay-controls-grid" style="margin-bottom: 10px;">
         <div class="overlay-field">
           <div class="field-label-row">
-            <span class="field-label">Brightness</span>
-            <span class="field-val" id="brightnesstext">100%</span>
+            <label for="saturationrange" class="field-label">Saturation</label>
+            <span class="field-val" id="saturationtext">100%</span>
           </div>
-          <input id="brightnessrange" type="range" min="50" max="150" value="100" step="1" />
+          <input id="saturationrange" type="range" min="0" max="200" value="100" step="1" />
         </div>
-        <div class="overlay-field">
+      </div>
+    </section>
+
+    <!-- Ring Light Tab -->
+    <section id="tab-light" class="featurecont tab-content" role="tabpanel">
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <span class="panel-card-title">Ring Light</span>
+          <div class="toggle-switch">
+            <input id="ringLightToggle" type="checkbox" />
+            <label for="ringLightToggle">Toggle</label>
+          </div>
+        </div>
+
+        <div class="overlay-field field-block">
           <div class="field-label-row">
-            <span class="field-label">Contrast</span>
-            <span class="field-val" id="contrasttext">100%</span>
+            <span class="field-label">Style</span>
           </div>
-          <input id="contrastrange" type="range" min="50" max="150" value="100" step="1" />
-        </div>
-      </div>
-
-      <div class="overlay-field">
-        <div class="field-label-row">
-          <span class="field-label">Saturation</span>
-          <span class="field-val" id="saturationtext">100%</span>
-        </div>
-        <input id="saturationrange" type="range" min="0" max="200" value="100" step="1" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Ring Light Tab -->
-  <div id="tab-light" class="featurecont tab-content">
-    <div class="panel-card">
-      <div class="panel-card-header">
-        <span class="panel-card-title">Ring Light</span>
-        <div class="toggle-switch">
-          <input id="ringLightToggle" type="checkbox" />
-          <label for="ringLightToggle">Toggle</label>
-        </div>
-      </div>
-
-      <!-- Glow Style -->
-      <div class="overlay-field" style="margin-bottom: 12px;">
-        <div class="field-label-row" style="margin-bottom: 6px;">
-          <span class="field-label">Style</span>
-        </div>
-        <div class="segmented" id="ringLightStyleGroup">
-          <button type="button" class="segmented-btn active" data-style="gradient">Diffused</button>
-          <button type="button" class="segmented-btn" data-style="solid">Solid</button>
-        </div>
-      </div>
-
-      <!-- Light Color -->
-      <div class="overlay-color-section">
-        <div class="field-label-row">
-          <span class="field-label">Color Temperature</span>
-          <div class="color-picker-control small" title="Custom color">
-            <span class="color-preview-pill" id="ringLightColorPill" style="background-color: #fff4e6;"></span>
-            <span class="color-hex-val" id="ringLightColorVal">#FFF4E6</span>
-            <input id="ringLightColor" type="color" value="#fff4e6" />
+          <div class="segmented" id="ringLightStyleGroup">
+            <button type="button" class="segmented-btn active" data-style="gradient">Diffused</button>
+            <button type="button" class="segmented-btn" data-style="solid">Solid</button>
           </div>
         </div>
-        <div class="color-presets-row" id="ringLightPresets" style="margin-top: 6px; margin-bottom: 0;">
-          <button type="button" class="color-chip" data-color="#ffffff" style="background: #ffffff;" title="Studio Daylight (5600K)"></button>
-          <button type="button" class="color-chip active" data-color="#fff4e6" style="background: #fff4e6;" title="Warm Daylight (5000K)"></button>
-          <button type="button" class="color-chip" data-color="#fef3c7" style="background: #fef3c7;" title="Neutral Studio (4500K)"></button>
-          <button type="button" class="color-chip" data-color="#fed7aa" style="background: #fed7aa;" title="Soft Tungsten (3200K)"></button>
-          <button type="button" class="color-chip" data-color="#fb923c" style="background: #fb923c;" title="Golden Amber (2700K)"></button>
-          <button type="button" class="color-chip" data-color="#f87171" style="background: #f87171;" title="Warm Sunset Fill"></button>
-          <button type="button" class="color-chip" data-color="#cbd5e1" style="background: #cbd5e1;" title="Cool Slate Ambient"></button>
-          <button type="button" class="color-chip" data-color="#334155" style="background: #334155;" title="Deep Charcoal Dimmer"></button>
+
+        <div class="overlay-color-section">
+          <div class="field-label-row">
+            <span class="field-label">Color Temperature</span>
+            <div class="color-picker-control small" title="Custom color">
+              <span class="color-preview-pill" id="ringLightColorPill" style="background-color: #fff4e6;"></span>
+              <span class="color-hex-val" id="ringLightColorVal">#FFF4E6</span>
+              <input id="ringLightColor" type="color" value="#fff4e6" />
+            </div>
+          </div>
+          <div class="color-presets-row" id="ringLightPresets">
+            <button type="button" class="color-chip" data-color="#ffffff" style="background: #ffffff;" title="Studio Daylight (5600K)"></button>
+            <button type="button" class="color-chip active" data-color="#fff4e6" style="background: #fff4e6;" title="Warm Daylight (5000K)"></button>
+            <button type="button" class="color-chip" data-color="#fef3c7" style="background: #fef3c7;" title="Neutral Studio (4500K)"></button>
+            <button type="button" class="color-chip" data-color="#fed7aa" style="background: #fed7aa;" title="Soft Tungsten (3200K)"></button>
+            <button type="button" class="color-chip" data-color="#fb923c" style="background: #fb923c;" title="Golden Amber (2700K)"></button>
+            <button type="button" class="color-chip" data-color="#f87171" style="background: #f87171;" title="Warm Sunset Fill"></button>
+            <button type="button" class="color-chip" data-color="#cbd5e1" style="background: #cbd5e1;" title="Cool Slate Ambient"></button>
+            <button type="button" class="color-chip" data-color="#334155" style="background: #334155;" title="Deep Charcoal Dimmer"></button>
+          </div>
+        </div>
+
+        <div class="overlay-field field-block">
+          <div class="field-label-row">
+            <label for="ringLightIntensity" class="field-label">Intensity</label>
+            <span class="field-val" id="ringlightintensitytext">50%</span>
+          </div>
+          <input id="ringLightIntensity" type="range" min="0" max="200" value="50" step="1" />
+        </div>
+
+        <div class="panel-card-footer">
+          <button type="button" id="resetRingLightBtn" class="btn-reset">Reset</button>
         </div>
       </div>
+    </section>
 
-      <!-- Intensity -->
-      <div class="overlay-field" style="margin-bottom: 12px;">
-        <div class="field-label-row">
-          <span class="field-label">Intensity</span>
-          <span class="field-val" id="ringlightintensitytext">50%</span>
-        </div>
-        <input id="ringLightIntensity" type="range" min="0" max="200" value="50" step="1" />
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--border-soft);">
-        <button type="button" id="resetRingLightBtn" class="btn-reset">Reset</button>
-      </div>
+    <div id="rateBanner" class="rate-banner">
+      <span class="material-symbols-outlined rate-banner-icon">star</span>
+      <span class="rate-banner-text">Enjoying Nori V Cam? Leave a rating on the Chrome Web Store.</span>
+      <a id="rateBannerLink" class="btn-primary rate-banner-btn"
+        href="https://chromewebstore.google.com/detail/infinityvcam/kckmcaholkgphbbjcijcghjgciagndab" target="_blank"
+        rel="noopener">Rate Us</a>
+      <button id="rateBannerClose" class="rate-banner-close" type="button" title="Dismiss" aria-label="Dismiss">&times;</button>
     </div>
-  </div>
+  </main>
 
   <footer class="footer">
     <div class="footer-brand">
@@ -302,7 +300,7 @@
     </div>
     <p class="footer-tagline">Webcam controls for video calls and streams.</p>
     <a href="https://chromewebstore.google.com/detail/infinityvcam/kckmcaholkgphbbjcijcghjgciagndab" target="_blank"
-      rel="noopener" class="footer-rate-link">⭐ Rate on Chrome Web Store</a>
+      rel="noopener" class="footer-rate-link">Rate on Chrome Web Store</a>
     <div class="socials">
       <a href="https://www.instagram.com/omnori.tech" target="_blank" rel="noopener" title="Instagram"
         aria-label="Omnori on Instagram">

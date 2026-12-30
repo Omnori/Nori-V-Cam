@@ -1,5 +1,14 @@
 // UI Helper Script
 
+// Keep tab aria-selected in sync with virtualcam.js tab switching
+document.querySelectorAll(".radioitem[role='tab']").forEach((tab) => {
+  tab.addEventListener("click", function () {
+    document.querySelectorAll(".radioitem[role='tab']").forEach((t) => {
+      t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+  });
+});
+
 // Theme toggle (light/dark). Initial theme is set synchronously in
 // popup.html's <head> via localStorage to avoid a flash on open.
 document.getElementById("themeToggle").addEventListener("click", function () {
@@ -46,8 +55,10 @@ const notifcont = document.getElementById("notification");
 function updateNotifsUI() {
   var ns = "";
   notifs.forEach((elem) => {
-    const icon = elem.type === "alert" ? "error" : "check_circle";
-    ns += `<div class="notifications" style="background-color: ${elem.color}">
+    const isAlert = elem.type === "alert";
+    const icon = isAlert ? "error" : "check_circle";
+    const cls = isAlert ? "notif-alert" : "notif-success";
+    ns += `<div class="notifications ${cls}">
         <span class="material-symbols-outlined notif-icon">${icon}</span>
         <span>${elem.text}</span>
       </div>`;
@@ -56,10 +67,9 @@ function updateNotifsUI() {
 }
 
 function notif(type, text) {
-  var color = type === "alert" ? "rgb(255, 145, 145)" : "rgb(145, 255, 145)";
   var id = Date.now();
-  
-  notifs.push({ id, type, text, color });
+
+  notifs.push({ id, type, text });
   updateNotifsUI();
 
   setTimeout(() => {

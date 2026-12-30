@@ -23,11 +23,52 @@
   let libLoadPromise = null;
   let segmenter = null;
   let segmenterFailed = false;
+  let cachedBaseUrl = (typeof chrome !== "undefined" && chrome.runtime && typeof chrome.runtime.getURL === "function")
+    ? chrome.runtime.getURL("")
+    : null;
+  let baseUrlPromise = null;
 
-  function injectScript(url) {
+  window.addEventListener("message", (event) => {
+    if (event.source !== window || !event.data) return;
+    if (event.data.type === "NORI_VCAM_EXT_BASE" && typeof event.data.payload === "string") {
+      cachedBaseUrl = event.data.payload;
+    }
+  });
+
+  function getExtBaseUrl() {
+    if (cachedBaseUrl) return Promise.resolve(cachedBaseUrl);
+    if (!baseUrlPromise) {
+      baseUrlPromise = new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          window.removeEventListener("message", onMsg);
+          baseUrlPromise = null;
+          reject(new Error("Timed out waiting for extension base URL"));
+        }, 3000);
+        function onMsg(event) {
+          if (event.source !== window || !event.data) return;
+          if (event.data.type === "NORI_VCAM_EXT_BASE" && typeof event.data.payload === "string") {
+            clearTimeout(timer);
+            window.removeEventListener("message", onMsg);
+            cachedBaseUrl = event.data.payload;
+            resolve(cachedBaseUrl);
+          }
+        }
+        window.addEventListener("message", onMsg);
+        window.postMessage({ type: "NORI_VCAM_GET_EXT_BASE" }, "*");
+      });
+    }
+    return baseUrlPromise;
+  }
+
+  function resolveExtUrl(baseUrl, path) {
+    return baseUrl.replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
+  }
+
+  async function injectScript(url) {
+    const baseUrl = await getExtBaseUrl();
     return new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = chrome.runtime.getURL(url);
+      s.src = resolveExtUrl(baseUrl, url);
       s.onload = () => { s.remove(); resolve(); };
       s.onerror = () => { s.remove(); reject(new Error("Failed to load " + url)); };
       (document.head || document.documentElement).appendChild(s);
@@ -58,13 +99,14 @@
   async function ensureSegmenter() {
     if (segmenter || segmenterFailed) return segmenter;
     try {
+      const baseUrl = await getExtBaseUrl();
       const vision = await loadVisionLib();
       const wasmFileset = {
-        wasmLoaderPath: chrome.runtime.getURL(WASM_LOADER_PATH),
-        wasmBinaryPath: chrome.runtime.getURL(WASM_BINARY_PATH)
+        wasmLoaderPath: resolveExtUrl(baseUrl, WASM_LOADER_PATH),
+        wasmBinaryPath: resolveExtUrl(baseUrl, WASM_BINARY_PATH)
       };
       const baseOptions = {
-        modelAssetPath: chrome.runtime.getURL(MODEL_PATH),
+        modelAssetPath: resolveExtUrl(baseUrl, MODEL_PATH),
         delegate: "GPU"
       };
       const options = {

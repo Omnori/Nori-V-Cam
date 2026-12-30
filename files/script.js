@@ -36,8 +36,15 @@ document.getElementById("themeToggle").addEventListener("click", function () {
   document.getElementById("rateBannerLink").addEventListener("click", dismiss);
 })();
 
-document.getElementById("share").addEventListener("click", function () {
-  notif("success", "Link copied to clipboard!");
+const STORE_URL = "https://chromewebstore.google.com/detail/infinityvcam/kckmcaholkgphbbjcijcghjgciagndab";
+
+document.getElementById("share").addEventListener("click", async function () {
+  try {
+    await navigator.clipboard.writeText(STORE_URL);
+    notif("success", "Link copied to clipboard!");
+  } catch (e) {
+    notif("alert", "Could not copy link to clipboard.");
+  }
 });
 
 document.getElementById("popout").addEventListener("click", function () {
